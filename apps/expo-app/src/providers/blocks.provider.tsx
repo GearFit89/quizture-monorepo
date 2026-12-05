@@ -9,7 +9,7 @@ interface BlockProviderProps {
 export function BlockProvider({ children, data, initial}: BlockProviderProps) {
 
     const blockState = useBlocksState({
-        data,
+        
         initial: initial.map((id) => data[id]).filter((block): block is Block<string> => Boolean(block))
     });
 
@@ -19,3 +19,4 @@ export function BlockProvider({ children, data, initial}: BlockProviderProps) {
         </BlocksContext.Provider>
     );
 }
+
