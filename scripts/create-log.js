@@ -86,11 +86,7 @@ const getGitCommits = () => {
       stdio: ['pipe', 'pipe', 'ignore'],
     }).trim()
 
-<<<<<<< HEAD:scripts/create-log.js
-    return output || '* No commits recorded today yet.'
-=======
     return output || '* No commits recorded today yet.';
->>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a:create-log.js
   } catch {
     return '* (Not inside a Git repository or Git unavailable)'
   }
