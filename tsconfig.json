@@ -22,5 +22,5 @@
     "**/node_modules",
     "**/dist"
   ],
-  "extends": "expo/tsconfig.base"
+  "extends": "./tsconfig.base.json"
 }

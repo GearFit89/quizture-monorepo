@@ -1,36 +1,18 @@
 {
-    "compilerOptions": {
-        /* Target & Environment */
-        "target": "ES2022",
-        "moduleResolution": "bundler",
-        "paths": {
-            "@/*": [
-                "./src/*"
-            ]
-        },
-        /* Output Strategy */
-        "declaration": true,
-        "declarationMap": true,
-        "sourceMap": true,
-        "outDir": "./dist",
-        "rootDir": "./src",
-        /* Strict Type Checking */
-        "strict": true,
-
-        "exactOptionalPropertyTypes": true,
-        "noImplicitReturns": true,
-        /* Interop & Modern Behavior */
-        "esModuleInterop": true,
-        "allowSyntheticDefaultImports": true,
-        /* Shared Library Optimization */
-        "skipLibCheck": true,
-        "isolatedModules": true
-    },
-    "include": [
-        "src/**/*"
-    ],
-    "exclude": [
-        "node_modules",
-        "dist"
-    ]
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    
+    "declaration": true,
+    "declarationMap": true,
+   "noEmit": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
 }
