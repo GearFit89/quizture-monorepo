@@ -1,16 +1,16 @@
 import type { ReactNode } from 'react';
 import { ScrollView, View, type ColorValue } from 'react-native';
 import { useStyleTarget } from '@/hooks';
-import { ProgressBar, PointsDisplay } from '../quiz';
+import { ProgressBar, PointsDisplay } from '.';
 
 export interface QuizContainerProps {
   color?: ColorValue;
   userId?: string;
   children: ReactNode;
-  controls?: ReactNode;
+  
 }
 
-export function QuizContainer({ color, userId, children, controls }: QuizContainerProps) {
+export function QuizContainer({ color, userId, children }: QuizContainerProps) {
   const { styles } = useStyleTarget('quiz');
   return (
     <ScrollView style={styles.page} contentContainerStyle={styles.container}>
@@ -19,7 +19,7 @@ export function QuizContainer({ color, userId, children, controls }: QuizContain
         <PointsDisplay userId={userId} />
       </View>
       <View style={styles.question}>{children}</View>
-      <View style={styles.controls}>{controls}</View>
+    
     </ScrollView>
   );
 }
