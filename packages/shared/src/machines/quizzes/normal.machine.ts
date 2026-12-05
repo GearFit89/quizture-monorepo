@@ -8,12 +8,26 @@ import type {
   UserState,
   QuizQuestionState,
   DifficultyLevel,
+  QuestionActorRef,
 } from "../../types";
-import { createMachine, setup, assign, fromPromise } from "xstate";
-import { normalQuestionMachine, QuestionMachineContext } from "../questions/normal.machine";
+import {
+  createMachine,
+  setup,
+  assign,
+  fromPromise,
+  AnyActorLogic,
+  stopChild,
+} from "xstate";
+import {
+  mutliPlayerQuestionMachine,
+  soloQuestionMachine
+  
+} from "../questions";
+
 import defaultScoreConfig from "../../score-config";
 import { getQuizQuestions } from "../../logic/load-questions";
 import { scoreQuestion } from "./actions";
+import { QuestionMachineContext } from "../questions/setup";
 
 export interface QuizLoadInput {
   quizLength: number;
@@ -32,6 +46,8 @@ export interface QuizMachineContext {
   timerLength: number;
   difficulty: DifficultyLevel;
   initialQuestions?: Question[];
+
+  questionActorRef: QuestionActorRef |undefined;
 }
 export interface QuizNextQuestionEvent<T> {
   type: T;
@@ -129,6 +145,32 @@ export const normalQuizMachine = setup({
         incomingQuesions: remainingQuestions,
       };
     }),
+    spawnQuestionActor: assign({
+      questionActorRef: ({ context: ctx, spawn }) => {
+        const [currentQuestion] = ctx.incomingQuesions;
+        const input = {
+          question: {
+            head: currentQuestion.head,
+            body: currentQuestion.body,
+            answer: currentQuestion.answer,
+            variant: "text",
+            id: currentQuestion.id
+          },
+          userInput: "",
+          activeUser: ctx.activeUser,
+          state: "none",
+          type: "normal",
+          displayedCharsArr: [],
+          incommingCharsArr: Array.from(currentQuestion.body),
+          isQuestionTimed: ctx.timerLength !== Infinity,
+          timerLength: ctx.timerLength,
+        } satisfies QuestionMachineContext;
+        return spawn(soloQuestionMachine, { input });
+      },
+    }),
+
+    stopQuestionActor: stopChild(({ context }) => context.questionActorRef!),
+    removeQuestionActor: assign({ questionActorRef: undefined }),
   },
   actors: {
     loadingQuizActor: fromPromise(
@@ -136,12 +178,13 @@ export const normalQuizMachine = setup({
         return await getQuizQuestions(input?.questions, input?.quizLength);
       },
     ),
-    questionActor: normalQuestionMachine,
+    normalQuestionActor: soloQuestionMachine,
   },
   guards: {
     isQuizDone: function ({ context }) {
       return context.incomingQuesions.length <= 1;
     },
+    areInitialQuestions: ({ context }) => context.initialQuestions !== undefined,
   },
 }).createMachine({
   /** @xstate-layout N4IgpgJg5mDOIC5QEcCuBLAXggdgewCcBbAQwBsA6ASQnTLAGIAZAeQEEARAbQAYBdRKAAOeWOgAu6PDkEgAHogAsATgoAOAExrlAdh4BmNfoBsPZQYA0IAJ6IN+gIwUNDnhuNqArGrMaennQBfQKs0LFxCUkoaOkZeASQQETFJaVkFBA1FRXUtZWNdQwdlQytbBB0HY3Vss30eAuNFY2DQjGx8YnIKMjwSWhwoBghpMAp0HAA3PABrMd7+gDlI8gBFdvjZZIkpGUSM-XMKfUV9HRPjHUVPA2UyxFdqnmeeB08NG8qHNVaQMI6VpQFgMhiMcGMJtM5j0+hBll0yOssFwHAlhKIdml9og1GonjodJ5jI4TvUSvcEABaLQ5TTFAKmD5va6-f4RBEw-oTIZgAgEQgUIRkEjiABmkU5cMBSMwm0S21Se1ABx0qm+RkOxmMDhcKh0FMp9NyijUegcBP0nhNnlZ7XZUQoJAAxpJJnF+FsMYr0ogAhoKAytNoSVqDUbNCazRarV5beFOg7na6xus4IruQwAMIsABKOYAopmACpy9EpXY+zInGouHjZd76WueA0aZROVXaLTvZqaK1xgEcpPoN0UVOwdODBhURbZvOFkse+VeivYhDmtQUSoNc0BKrXZoUok8TdqN4lBr5Zr9+3dIcjscToZFnMATQA+mwAOJsaelpLLrFlRxYpN38L5WxOU59ApHcKGuIxXD0YxPBKN5rwTW8XWHFNUDTXYM0WfMAA0FzRf9y0A+REENY8VAcfQTB0IxiXozQDROHQKF0dw3H8ZRzB+EI-jtDDKDvHC8OkAjiJLVFPQopUqIQHgKVxAMXhNZQXGJAwgl+fAIDgWQ2VE+TMUUjIaM8Y5FFbVwGNNLxLBsajmmqDtdHyD4mKaRR0MBahaHoMzvVXZpcm0ApzlPEpVQpOznFcdwvB8LSwP8jlgW5EKVyAqkAhsuyDEMJibmgly1xcTckscS4PitS4MsTLC3RyyjLJNdjVWcZRtCuTyGIcBwmsw5NR1w8d8MGNqLMQFSKvyEbKFFEhYggGbK0pAqTiKhzSuc8o9ByJiz3qRpmmGoSTIC0UJnQWAAAtIA21cdR8CgeDxLJ4P8epyvKE19GOT6zk8IbFG+LRgmCIA */
@@ -157,13 +200,14 @@ export const normalQuizMachine = setup({
     activeUser: input.userId ?? "solo",
     difficulty: input.difficulty ?? "easy",
     initialQuestions: input.questions ?? [],
+    questionActorRef: undefined
   }),
   id: "quiz:normal",
   initial: "Idile",
   states: {
     Idile: {
       always: {
-        guard: ({ context }) => context.initialQuestions !== undefined,
+        guard: "areInitialQuestions",
         target: "Loading",
       },
       on: {
@@ -209,36 +253,12 @@ export const normalQuizMachine = setup({
     Active: {
       initial: "Questioning",
       always: {
-        guard: ({ context }) => context.incomingQuesions.length === 0,
+        guard: "isQuizDone",
         target: "#quiz:normal.Summary",
       },
       states: {
         Questioning: {
-          invoke: {
-            id: "questionNormalQuiz",
-
-            input: ({ context: ctx }) => {
-              const [currentQuestion] = ctx.incomingQuesions;
-              return {
-                question: {
-                  head: currentQuestion.head,
-                  body: currentQuestion.body,
-                  answer: currentQuestion.answer,
-                },
-
-                userInput: "",
-                activeUser: ctx.activeUser,
-                state: "none",
-                type: "normal",
-                displayedCharsArr: [],
-                incommingCharsArr: Array.from(currentQuestion.body),
-                isQuestionTimed: ctx.timerLength !== Infinity,
-                timerLength: ctx.timerLength,
-              } satisfies QuestionMachineContext;
-            },
-
-            src: "questionActor",
-          },
+          entry: "spawnQuestionActor",
 
           on: {
             // Targetless transitions handle events from the child without re-invoking it
@@ -256,7 +276,11 @@ export const normalQuizMachine = setup({
                 guard: "isQuizDone",
 
                 target: "#quiz:normal.Summary",
-                actions: "nextQuestion",
+                actions: [
+                  "nextQuestion",
+                  "stopQuestionActor",
+                  "removeQuestionActor"
+                ],
               },
               {
                 reenter: true,
