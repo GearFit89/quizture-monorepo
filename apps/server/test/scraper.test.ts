@@ -1,5 +1,12 @@
+<<<<<<< HEAD
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { defaultTBQNParams, fetchTBQNcontent, getTBQNQuestions } from '../src/scraper'
+=======
+
+
+import { describe, it, vi, beforeEach, afterEach } from 'vitest'
+import { getTBQNQuestions } from '../src/scraper'
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 import { materialMap } from '@/scraper/scraper'
 import { getTBQNCacheKey } from '@/redis/key-setter'
 import { writeFileSync } from 'fs'
@@ -27,11 +34,19 @@ describe('fetchTBQNData', () => {
     vi.unstubAllGlobals()
   })
 
+<<<<<<< HEAD
   it('REturn data', async () => {
     const { data, success, error } = await getTBQNQuestions({
       materialNumbers: materialMap[materialMap.length - 1],
       questionType: 'question',
       submit: 'Print'
+=======
+  // Live request to TBQN; set TBQN_BASE_URL (e.g. in test-env.ts) to run it.
+  it.skipIf(!process.env.TBQN_BASE_URL)("REturn data", async () => {
+   const { data, success, error } = await getTBQNQuestions({ materialNumbers: materialMap[materialMap.length -1],
+    questionType:"question",
+    submit:"Print"
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
     })
 
     if (!success) throw new Error('no scuccess')

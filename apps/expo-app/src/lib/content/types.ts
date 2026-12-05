@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import { BookRange, QuizMode } from '@bq/shared/types'
 import { IconKey } from '../icons'
+=======
+import { IconKey } from "../icons";
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
 interface Button {
   title: string;

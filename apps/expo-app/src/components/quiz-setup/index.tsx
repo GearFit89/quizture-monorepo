@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Dialog, DialogContent, DialogTrigger, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Text } from '@/components/ui/text'
@@ -9,6 +10,12 @@ import DifficultyOption from './difficulty-option'
 import ModeOption from './mode-option'
 import DefaultQuizFilters from '../question-filters/default-quiz-filters'
 import { QuizSetupProvider } from '@/providers/quiz-setup.provider'
+=======
+import DifficultyOption from './difficulty-option';
+import ModeOption from './mode-option';
+import DefaultQuizFilters from '../question-filters/default-quiz-filters';
+import { QuizSetupProvider } from '@/providers/quiz-setup.provider';
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
 export {
 

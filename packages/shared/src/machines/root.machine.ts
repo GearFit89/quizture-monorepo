@@ -1,6 +1,12 @@
+<<<<<<< HEAD
 import { setup, createMachine, StateMachine, AnyStateMachine } from "xstate";
 import {  normalQuizMachine, QuizInput } from "./quizzes/normal.machine";
 import type { DifficultyLevel, Question } from "../types";
+=======
+import { setup, createMachine, AnyStateMachine } from "xstate";
+import { soloQuizMachine } from "./quizzes/offline/solo-quiz.machine";
+
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
 
 export const rootMachine = setup({

@@ -1,7 +1,14 @@
+<<<<<<< HEAD
 import { QueryClient } from '@tanstack/react-query'
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
 import { persistQueryClient } from '@tanstack/react-query-persist-client'
 import { asyncGet, storage } from './storage'
+=======
+import { QueryClient } from '@tanstack/react-query';
+import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
+import { asyncGet, storage } from './storage';
+
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
 export const clientPersister = createAsyncStoragePersister({
   storage: {

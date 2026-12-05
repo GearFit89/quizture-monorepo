@@ -1,6 +1,11 @@
+<<<<<<< HEAD
 import content from '@/lib/content'
 import type { Content } from '@/lib/content/types'
 import { useCallback, useMemo, useState } from 'react'
+=======
+import type { Content } from "@/lib/content/types";
+import { useCallback, useMemo, useState } from "react";
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
 type Language = keyof typeof LANGUAGES
 

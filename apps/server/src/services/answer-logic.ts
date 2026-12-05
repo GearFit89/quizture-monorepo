@@ -43,8 +43,24 @@ class AnswerLogic {
         if (correctedAnswer.join(' ') === targetComparison.join(' ')) {
           return { score: 1 }
         }
+<<<<<<< HEAD
         return options.isOneChanceQuote ? { score: -1 } : { score: 0 }
       }
+=======
+    ): AnswerReturn {
+        try {
+        
+            if (enteredAnswer === answer) return { score: 1 };
+            if (!enteredAnswer || !answer) return { score: -1 };
+            const {cleanans, switched } = this.manageAnswer(answer, false, enteredAnswer);
+         
+            switched && console.warn(switched, 'switched with chcj answer')
+            const changedEntr = switched || enteredAnswer;
+            const cleanAns =cleanans.map(w => this.stripChar(w) as string).filter(Boolean);
+            const cleanEntrAns = changedEntr.split(/\s+/).map(w => this.stripChar(w) as string).filter(Boolean);
+            
+            if (cleanAns.join(' ') === cleanEntrAns.join(' ')) return { score: 1 };
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
       // We filter out common words to focus on the "meaningful" content
       const filterCommons = (arr: string[]) => arr.filter(w => !this.commonWords.has(w.toLowerCase()))
@@ -85,6 +101,7 @@ class AnswerLogic {
     }
   }
 
+<<<<<<< HEAD
   private static wordsCount (input: string[] = []): Record<string, number> {
     const objectCount: Record<string, number> = {}
     // Loop and increment count for each word
@@ -93,6 +110,14 @@ class AnswerLogic {
     })
     return objectCount
   }
+=======
+         
+            if ((correctedAnswer === cleanAns) || (fixedAns === fixedEntr) || (answer.includes('and') && incorrectCount === 0)) {
+            // This returns 1 even if "common words" are missing. 
+                // If you want to require "the", "and", etc., compare correctedAnswer vs cleanAns here.
+                return { score: 1 };
+            }
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
   public static stripChar (input: string | string[], nums: boolean = false): string | string[] {
     const charToStripArr = ['!', '/', ';', ':', '.', '"', "'", ',', '-', '(', ')', '?', ' ', '\n', '\r', '\t', '[', ']', '{', '}', '—', '–', '|']
@@ -115,19 +140,106 @@ class AnswerLogic {
     // Init columns
     for (let j = 0; j <= b.length; j++) matrix[0][j] = j
 
+<<<<<<< HEAD
     for (let i = 1; i <= a.length; i++) {
       for (let j = 1; j <= b.length; j++) {
         // Check character equality
         if (a[i - 1] === b[j - 1]) {
           matrix[i][j] = matrix[i - 1][j - 1]
+=======
+        const processString = (string: string): string => {
+            if (typeof string !== 'string') return '';
+            // Sanitize string
+            return string.toLowerCase().trim().split('').filter(char => !charToStrip.has(char)).join('');
+        };
+
+        return Array.isArray(input) ? input.map(processString) : processString(input);
+    }
+
+    private static levenshtein(a: string, b: string): number {
+        const matrix: number[][] = [];
+        // Standard Levenshtein distance algorithm
+        for (let i = 0; i <= a.length; i++) matrix[i] = [i];
+        // Init columns
+        for (let j = 0; j <= b.length; j++) matrix[0][j] = j;
+
+        for (let i = 1; i <= a.length; i++) {
+            for (let j = 1; j <= b.length; j++) {
+                // Check character equality
+                if (a[i - 1] === b[j - 1]) {
+                    matrix[i][j] = matrix[i - 1][j - 1];
+                } else {
+                    // Calculate minimum of delete, insert, substitute
+                    matrix[i][j] = Math.min(matrix[i - 1][j] + 1, matrix[i][j - 1] + 1, matrix[i - 1][j - 1] + 1);
+                }
+            }
+        }
+        return matrix[a.length][b.length];
+    }
+    static checkAlt(ogphars: string, altans: string[], corspondAns: string[]) {
+        // Keep spaces initially to allow word boundaries (\b) to work correctly
+        let switched = ogphars.toLowerCase(); // Initialize with lowercase version of original
+
+        // Iterate through provided alternative phrases
+        for (let i = 0; i < altans.length; i++) {
+            // Escape special regex characters in the alternative phrase
+            const escapedAlt = altans[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // Sanitize for regex
+            // Use double backslash for boundaries in a template string
+            const regex = new RegExp(`\\b${escapedAlt}\\b`, 'gi'); // Create regex with word boundaries
+
+            // If the pattern is found in the current string
+            if (regex.test(switched)) {
+                // Replace the alternative with the corresponding correct answer
+                switched = switched.replace(regex, corspondAns[i]); // Perform replacement
+            } // End pattern check
+        } // End loop
+
+        // Strip punctuation and spaces only after replacements are finished
+        return this.stripChar(switched) as string; // Final sanitization
+    }
+
+   static manageAnswer(ans:string, issplit = false, og = '') {
+        //removes () and[] from answers
+        let inAns;
+        let lastWord;
+        let altPhar = '';
+        const exANs = [];
+        const altans = [];
+        const cleanans = [];
+        let corspondAns = [];
+        let isAlt = false;
+        let isEx = false;
+
+        //iterator 
+        let ii = 0;
+        //let exANs = null;
+        if (!issplit) {
+            inAns = ans.split(/\s+/);
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
         } else {
           // Calculate minimum of delete, insert, substitute
           matrix[i][j] = Math.min(matrix[i - 1][j] + 1, matrix[i][j - 1] + 1, matrix[i - 1][j - 1] + 1)
         }
+<<<<<<< HEAD
       }
     }
     return matrix[a.length][b.length]
   }
+=======
+        //if(inAns.includes('(') || inAns.includes('[')){
+        for (const i of inAns) {
+            if (i.includes('[') || isEx) {
+                //maybe
+                isEx = true;
+                exANs.push(i);
+                if (i.includes(']')) {
+                    isEx = false;
+                }
+            } else if (i.includes('(') || isAlt) {
+                //i.includes('(') || isAlt){
+                //altans.pop()
+                isAlt = true;
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
   static checkAlt (ogphars: string, altans: string[], corspondAns: string[]) {
     // Keep spaces initially to allow word boundaries (\b) to work correctly

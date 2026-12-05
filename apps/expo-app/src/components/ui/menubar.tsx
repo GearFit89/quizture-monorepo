@@ -9,14 +9,19 @@ import * as React from 'react'
 import {
   Platform,
   Pressable,
-  type StyleProp,
   StyleSheet,
   Text,
   View,
+<<<<<<< HEAD
   type ViewStyle,
 } from 'react-native'
 import { FadeIn, ReduceMotion } from 'react-native-reanimated'
 import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens'
+=======
+} from 'react-native';
+import { FadeIn, ReduceMotion } from 'react-native-reanimated';
+import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens';
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
 const MenubarMenu = MenubarPrimitive.Menu
 

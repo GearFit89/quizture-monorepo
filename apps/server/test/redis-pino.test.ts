@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import {
   defaultTBQNParams,
@@ -7,6 +8,11 @@ import {
 import { materialMap } from '@/scraper/scraper'
 import redis, { redisSubClient } from '@/redis'
 import { logger } from '@/logger' // Import Pino logger
+=======
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import redis, { redisSubClient } from "@/redis";
+import { logger } from "@/logger"; // Import Pino logger
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
 describe('redis_connection', () => {
   beforeEach(() => {

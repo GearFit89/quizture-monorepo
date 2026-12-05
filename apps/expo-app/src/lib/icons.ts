@@ -29,8 +29,12 @@ import {
   Lock,
   LogOut,
   Filter,
+<<<<<<< HEAD
   UserCircle2,
 } from 'lucide-react-native'
+=======
+} from 'lucide-react-native';
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
 export const Icons = {
   microphone: Mic,

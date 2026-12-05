@@ -37,7 +37,11 @@ export function multiFilter<T extends Record<string, any>>(
   if (!items || !criteria) return;
   return items.filter((item) => {
     return Object.keys(criteria).every((key) => {
+<<<<<<< HEAD
       if (item[key] === undefined) {
+=======
+      if (item[key] == null) { 
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
         // If the key doesn't exist on the item skip it, based on the shouldInclude option
         return shoulIncludeMissingKeys;
       }
