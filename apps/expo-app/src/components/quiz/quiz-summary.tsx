@@ -3,12 +3,12 @@ import { useRouter } from 'expo-router';
 import { Button } from '@/components/ui/button';
 import { View } from 'react-native';
 import type { QuizMachineContext } from '@bq/shared/machines/quizzes/normal.machine';
-import { useQuiz, useQuizContent, useStyleTarget } from '@/hooks';
+import { useQuizActor, useQuizContent, useStyleTarget } from '@/hooks';
 import { Text } from '@/components/ui/text';
-import { getQuizSummary } from './quiz-state';
+import { getQuizSummary } from '../../lib/actions/quiz-state';
 
 export function QuizSummary({ userId }: { userId?: string }) {
-  const actor = useQuiz();
+  const actor = useQuizActor();
   const context = useSelector(actor, (snapshot) => snapshot.context as QuizMachineContext);
   const router = useRouter();
   const complete = () => {

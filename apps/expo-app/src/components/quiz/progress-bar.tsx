@@ -1,6 +1,6 @@
 import { View, type ColorValue } from 'react-native';
 import { Text } from '@/components/ui/text';
-import { useQuiz, useQuizContent, useStyleTarget } from '@/hooks';
+import { useQuizActor, useQuizContent, useStyleTarget } from '@/hooks';
 import { theme } from '@/lib/theme';
 import { useSelector } from '@xstate/react';
 
@@ -9,7 +9,7 @@ export interface ProgressBarProps {
 }
 
 export function ProgressBar({ color = theme.colors['primary-blue'] }: ProgressBarProps = {}) {
-  const actor = useQuiz();
+  const actor = useQuizActor();
   const completed = useSelector(actor, (snapshot) => snapshot.context.completedQuestions.length);
   const remaining = useSelector(actor, (snapshot) => snapshot.context.incomingQuesions.length);
   const total = completed + remaining;

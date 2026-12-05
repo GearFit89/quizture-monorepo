@@ -1,10 +1,10 @@
 import { useSelector } from '@xstate/react';
-import { getQuizDisplayState } from './quiz-state';
+import { getQuizDisplayState } from '../../lib/actions/quiz-state';
 import { Text } from '@/components/ui/text';
-import { useQuiz, useQuizContent, useStyleTarget } from '@/hooks';
+import { useQuizActor, useQuizContent, useStyleTarget } from '@/hooks';
 
 export function PointsDisplay({ userId }: { userId?: string } = {}) {
-  const actor = useQuiz();
+  const actor = useQuizActor();
   const points = useSelector(actor, (snapshot) => getQuizDisplayState(snapshot.context, userId).points);
   const content = useQuizContent();
   const { styles } = useStyleTarget('quiz');
