@@ -12,3 +12,6 @@ dist/
 .env.local
 test-env.ts
 *test-env.ts
+
+tmp
+tsconfig.tsbuildinfo
