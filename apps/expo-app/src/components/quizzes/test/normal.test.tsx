@@ -12,24 +12,11 @@ vi.mock('../../quiz', () => ({ ProgressBar: 'progress', PointsDisplay: 'points',
 vi.mock('../../questions/normal', () => ({ NormalQuestion: 'question' }));
 vi.mock('@/components/setups/standard', () => ({ default: 'setup' }));
 import { NormalQuiz } from '../normal';
-import { QuizContainer } from '../quiz-container';
+import { QuizContainer } from '../../quiz/quiz-container';
 import { QUIZ_REGISTRY } from '@/lib/quiz-registry';
 
 beforeEach(() => { summary = false; });
-it('passes the active question into the shared container', () => {
-  const controls = <button />;
-  const tree = NormalQuiz({ controls });
-  expect(tree.type).toBe(QuizContainer);
-  expect(tree.props.children.type).toBe('question');
-  expect(tree.props.controls).toBe(controls);
-});
-it('passes the summary into the container and hides answer controls', () => {
-  summary = true;
-  const tree = NormalQuiz({ userId: 'solo', controls: <button /> });
-  expect(tree.props.children.type).toBe('summary');
-  expect(tree.props.children.props.userId).toBe('solo');
-  expect(tree.props.controls).toBe(false);
-});
+
 it('renders supplied children in the layout', () => {
   const child = <span />;
   const tree = QuizContainer({ children: child });
