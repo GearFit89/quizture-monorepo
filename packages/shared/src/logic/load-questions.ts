@@ -15,6 +15,7 @@ export async function getQuizQuestions(
       body: processed.body,
       head: processed.head,
       answer: processed.answer ?? (question.answer as string),
+      variant: 'text',
       id: question.id
     });
   }

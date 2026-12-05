@@ -1,4 +1,4 @@
-import type { QuestionEventState } from "../machines/questions/normal.machine";
+import type { QuestionEventState } from "../machines/questions/setup";
 
 export interface SpellCheckResult {
   correctedAnswer: string[]; // Array of strings after spell correction
