@@ -11,12 +11,12 @@ import { getChapters, BIBLE_BOOKS, getBookRange } from '@bq/shared/utils'
 
 export interface QuizSetupData<Mode_T> {
   id: string;
-  quizType: QuizMode; // Named QuizType due to conflicts with quizType in xstate
+  quizType: QuizMode; // Named quizType due to conflicts with type in xstate
   mode?: QuizMode | Mode_T;
   difficultyLevel?: DifficultyLevel;
   questionFilters?: AppFilterCriteria;
 }
-
+ 
 export interface QuizSetupState<Mode_T> {
   data: QuizSetupData<Mode_T>;
   defualtQuizFilters: AppFilterCriteria;
@@ -40,7 +40,7 @@ export interface QuizSetupStateArgs<Mode_T> {
   initialMode: Mode_T;
   quizType: QuizMode;
   id: string;
-  minQuizQuestionLength: number
+  minQuizQuestionLength: number;
 }
 
 export function useQuizSetupState<Mode_T> ({
