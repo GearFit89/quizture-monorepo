@@ -1,15 +1,12 @@
-import { QuizScore, QuizSettings } from "../../types";
 import type {
   QuizQuestion,
   Question,
   ScoreConfig,
-  QuestionState,
-  QuizScoreUser,
-  UserState,
   QuizQuestionState,
   DifficultyLevel,
+  QuizScore,
   QuestionActorRef,
-} from "../../types";
+} from "@/types";
 import {
   createMachine,
   setup,
@@ -18,11 +15,7 @@ import {
   AnyActorLogic,
   stopChild,
 } from "xstate";
-import {
-  mutliPlayerQuestionMachine,
-  soloQuestionMachine
-  
-} from "../questions";
+import { mutliPlayerQuestionMachine, soloQuestionMachine } from "../questions";
 
 import defaultScoreConfig from "../../score-config";
 import { getQuizQuestions } from "../../logic/load-questions";
@@ -47,7 +40,7 @@ export interface QuizMachineContext {
   difficulty: DifficultyLevel;
   initialQuestions?: Question[];
 
-  questionActorRef: QuestionActorRef |undefined;
+  questionActorRef: QuestionActorRef | undefined;
 }
 export interface QuizNextQuestionEvent<T> {
   type: T;
@@ -154,7 +147,7 @@ export const normalQuizMachine = setup({
             body: currentQuestion.body,
             answer: currentQuestion.answer,
             variant: "text",
-            id: currentQuestion.id
+            id: currentQuestion.id,
           },
           userInput: "",
           activeUser: ctx.activeUser,
@@ -184,7 +177,8 @@ export const normalQuizMachine = setup({
     isQuizDone: function ({ context }) {
       return context.incomingQuesions.length <= 1;
     },
-    areInitialQuestions: ({ context }) => context.initialQuestions !== undefined,
+    areInitialQuestions: ({ context }) =>
+      context.initialQuestions !== undefined,
   },
 }).createMachine({
   /** @xstate-layout N4IgpgJg5mDOIC5QEcCuBLAXggdgewCcBbAQwBsA6ASQnTLAGIAZAeQEEARAbQAYBdRKAAOeWOgAu6PDkEgAHogAsATgoAOAExrlAdh4BmNfoBsPZQYA0IAJ6IN+gIwUNDnhuNqArGrMaennQBfQKs0LFxCUkoaOkZeASQQETFJaVkFBA1FRXUtZWNdQwdlQytbBB0HY3Vss30eAuNFY2DQjGx8YnIKMjwSWhwoBghpMAp0HAA3PABrMd7+gDlI8gBFdvjZZIkpGUSM-XMKfUV9HRPjHUVPA2UyxFdqnmeeB08NG8qHNVaQMI6VpQFgMhiMcGMJtM5j0+hBll0yOssFwHAlhKIdml9og1GonjodJ5jI4TvUSvcEABaLQ5TTFAKmD5va6-f4RBEw-oTIZgAgEQgUIRkEjiABmkU5cMBSMwm0S21Se1ABx0qm+RkOxmMDhcKh0FMp9NyijUegcBP0nhNnlZ7XZUQoJAAxpJJnF+FsMYr0ogAhoKAytNoSVqDUbNCazRarV5beFOg7na6xus4IruQwAMIsABKOYAopmACpy9EpXY+zInGouHjZd76WueA0aZROVXaLTvZqaK1xgEcpPoN0UVOwdODBhURbZvOFkse+VeivYhDmtQUSoNc0BKrXZoUok8TdqN4lBr5Zr9+3dIcjscToZFnMATQA+mwAOJsaelpLLrFlRxYpN38L5WxOU59ApHcKGuIxXD0YxPBKN5rwTW8XWHFNUDTXYM0WfMAA0FzRf9y0A+REENY8VAcfQTB0IxiXozQDROHQKF0dw3H8ZRzB+EI-jtDDKDvHC8OkAjiJLVFPQopUqIQHgKVxAMXhNZQXGJAwgl+fAIDgWQ2VE+TMUUjIaM8Y5FFbVwGNNLxLBsajmmqDtdHyD4mKaRR0MBahaHoMzvVXZpcm0ApzlPEpVQpOznFcdwvB8LSwP8jlgW5EKVyAqkAhsuyDEMJibmgly1xcTckscS4PitS4MsTLC3RyyjLJNdjVWcZRtCuTyGIcBwmsw5NR1w8d8MGNqLMQFSKvyEbKFFEhYggGbK0pAqTiKhzSuc8o9ByJiz3qRpmmGoSTIC0UJnQWAAAtIA21cdR8CgeDxLJ4P8epyvKE19GOT6zk8IbFG+LRgmCIA */
@@ -200,7 +194,7 @@ export const normalQuizMachine = setup({
     activeUser: input.userId ?? "solo",
     difficulty: input.difficulty ?? "easy",
     initialQuestions: input.questions ?? [],
-    questionActorRef: undefined
+    questionActorRef: undefined,
   }),
   id: "quiz:normal",
   initial: "Idile",
@@ -279,7 +273,7 @@ export const normalQuizMachine = setup({
                 actions: [
                   "nextQuestion",
                   "stopQuestionActor",
-                  "removeQuestionActor"
+                  "removeQuestionActor",
                 ],
               },
               {

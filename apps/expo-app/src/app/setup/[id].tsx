@@ -1,12 +1,7 @@
 import { QUIZ_REGISTRY } from '@/lib/quiz-registry';
 import { useLocalSearchParams } from 'expo-router';
-<<<<<<< HEAD
-import { ScrollView } from 'react-native';
-import { Text } from '@/components/ui/text';
-import { useSetupContent, useStyleTarget } from '@/hooks';
-=======
 import { Text, ScrollView } from 'react-native';
->>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
+import { useStyleTarget, useSetupContent } from '@/hooks';
 
 export default function SetupScreen() {
   const { styles } = useStyleTarget('quizSetup');

@@ -1,19 +1,10 @@
-<<<<<<< HEAD
-import { useState } from 'react';
-import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
-import { useRouter } from 'expo-router';
-import { User, Users } from 'lucide-react-native';
-import type { QuizMode } from '@bq/shared/types';
-import { Button } from '@/components/ui/button';
-import { Text } from '@/components/ui/text';
-import { Icon as LucideIcon } from '@/components/ui/lucide-icon';
-import Icon from '@/components/icon';
-import { usePracticeContent, useStyleTarget } from '@/hooks';
-import { UI_QUIZZES } from '@/lib/content/UI-quizzies.content';
-import { QUIZ_REGISTRY } from '@/lib/quiz-registry';
-import { theme } from '@/lib/theme';
-=======
-import React from "react";
+import React, { useState } from "react";
+import { useWindowDimensions } from "react-native";
+import { useStyleTarget } from "@/hooks";
+import { Pressable } from "react-native";
+import { QUIZ_REGISTRY } from "@/lib/quiz-registry";
+import { theme } from "@/lib/theme";
+import Icon from "@/components/icon";
 import { View, ScrollView } from "react-native";
 import { FlatList } from "react-native";
 import { useRouter } from "expo-router";
@@ -164,7 +155,6 @@ function BottomActions({ onScrollToTop }: { onScrollToTop: () => void }) {
     </View>
   );
 }
->>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
 export default function PracticePage() {
   const [mode, setMode] = useState<QuizMode>('SOLO');

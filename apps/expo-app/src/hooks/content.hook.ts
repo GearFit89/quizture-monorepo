@@ -1,15 +1,7 @@
-<<<<<<< HEAD
-import { useContext, useMemo } from 'react'
-import type { Content } from '@/lib/content/types'
-import { ContentContext } from '@/context'
-import contentJson from '@/lib/content'
-import { useState } from 'react'
-=======
 import { useMemo } from "react";
 import type { Content } from "@/lib/content/types";
 import contentJson from "@/lib/content";
 import { useState } from "react";
->>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 export interface ContentContextValue {
   content: Content;
 }

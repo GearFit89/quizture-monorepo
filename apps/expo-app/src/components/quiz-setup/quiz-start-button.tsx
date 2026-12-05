@@ -1,20 +1,10 @@
-<<<<<<< HEAD
-import { RootActorContext } from '@/context';
-import { useQuizSetup, useSetupContent, useStyleTarget } from '@/hooks';
-import { useRouter } from 'expo-router';
-import { Button } from '@/components/ui/button';
-import { Text } from '@/components/ui/text';
-import { useFilteredQuestions } from '@/hooks/use-questions';
-import Icon from '@/components/icon';
-=======
 import { RootActorContext } from "@/context";
 import { useQuizSetup, useSetupContent, useStyleTarget } from "@/hooks";
+import { useFilteredQuestions } from "@/hooks/use-questions";
 import { useRouter } from "expo-router";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
-import { AnyStyle } from "@/lib/styles";
-import { theme } from "@/lib/theme";
->>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
+import Icon from "@/components/icon";
 
 export default function QuizStartButton() {
   const { send } = RootActorContext.useActorRef();

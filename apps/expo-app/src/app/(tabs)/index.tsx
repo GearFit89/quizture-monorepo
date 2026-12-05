@@ -1,21 +1,11 @@
-<<<<<<< HEAD
-import { Button } from '@/components/ui/button';
-import { Text } from '@/components/ui/text';
-import { QUIZ_REGISTRY } from '@/lib/quiz-registry';
-import { Pressable, ScrollView, View, Button as RNButton } from 'react-native';
-=======
 import { Text } from "@/components/ui/text";
-import { Pressable, View } from "react-native";
-
-import { useStyleTarget } from "@/hooks";
+import { Pressable, View, Button as RNButton } from "react-native";
 
 
->>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
-import { useEffect } from 'react';
-import { ElementInspector } from 'react-native-element-inspector';
-import { FloatingStyleEditorButton } from '@/components/styles/floating-button';
-import { useStyles, useStyleTarget } from '@/hooks';
+import { Button } from "@/components/ui/button";
+
+import { useStyleTarget } from '@/hooks';
 
 export default function HomePage() {
   const { styles } = useStyleTarget('home');

@@ -1,19 +1,10 @@
-<<<<<<< HEAD
-import { useQuizSetup, useSetupContent, useStyleTarget } from '@/hooks'
-import { useFilteredQuestions, useQuestions } from '@/hooks/use-questions'
-import { useEffect, useMemo } from 'react'
-import { Modal, View } from 'react-native'
-import { Text } from '@/components/ui/text'
-import Icon from '@/components/icon'
-import { TriangleAlertIcon } from 'lucide-react-native'
-=======
 import { useQuizSetup, useSetupContent, useStyleTarget } from "@/hooks";
 import { useFilteredQuestions } from "@/hooks/use-questions";
 import { useEffect } from "react";
 import { View } from "react-native";
 import { Text } from "@/components/ui/text";
 import { TriangleAlertIcon } from "lucide-react-native";
->>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
+import Icon from "@/components/icon";
 
 export function FilteredQuestions () {
   const { data, isQuizValid, setIsQuizVaild, minQuizQuestionLength } =

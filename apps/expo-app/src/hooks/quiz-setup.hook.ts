@@ -1,25 +1,13 @@
-<<<<<<< HEAD
-import { Dispatch, SetStateAction, useCallback, useContext, useMemo, useState } from 'react'
-import { BookRange, type QuizMode } from '@bq/shared/types'
-=======
 import { Dispatch, SetStateAction, useCallback, useContext, useMemo, useState } from "react";
 import { type QuizMode } from "@bq/shared/types";
->>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 import type {
   DifficultyLevel,
   AppFilterCriteria,
   BibleKey,
-<<<<<<< HEAD
-} from '@bq/shared/types'
-import { QuizSetupContext } from '@/context'
-import { useSetupContent } from '@/hooks'
-import { getChapters, BIBLE_BOOKS, getBookRange } from '@bq/shared/utils'
-=======
 } from "@bq/shared/types";
 import { QuizSetupContext } from "@/context";
 import { useSetupContent } from "@/hooks"
 import { getBookRange } from "@bq/shared/utils";
->>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
 export interface QuizSetupData<Mode_T> {
   id: string;

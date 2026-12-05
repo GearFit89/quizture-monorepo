@@ -1,12 +1,6 @@
-<<<<<<< HEAD
-import { Button } from '@/components/ui/button'
-import type { IconKey } from '../icons'
-import type { QuizKey, QuizMode } from '@bq/shared/types'
-=======
 
 import type { IconKey } from "../icons";
 import type { QuizKey, QuizMode } from "@bq/shared/types";
->>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
 export interface UIQuiz {
   id: QuizKey;

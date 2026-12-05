@@ -8,15 +8,9 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-<<<<<<< HEAD
-} from '../ui/accordion'
-import { useMemo, useState } from 'react'
-import { useSetupContent } from '@/hooks'
-=======
 } from "../ui/accordion";
 import { useState } from "react";
 import { useSetupContent } from "@/hooks";
->>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a
 
 import { BibleKey } from '@bq/shared/types'
 
