@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Typecheck: Shared (Watch)",
+      "type": "shell",
+      "command": "npx tsc --noEmit --watch -p packages/shared/tsconfig.json",
+      "isBackground": true,
+      "problemMatcher": ["$tsc-watch"],
+      "presentation": {
+        "group": "typecheck-watch",
+        "panel": "dedicated"
+      },
+      
+    },
+    {
+      "label": "Typecheck: Server (Watch)",
+      "type": "shell",
+      "command": "npx tsc --noEmit --watch -p apps/server/tsconfig.json",
+      "isBackground": true,
+      "problemMatcher": ["$tsc-watch"],
+      "presentation": {
+        "group": "typecheck-watch",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Typecheck: Expo App (Watch)",
+      "type": "shell",
+      "command": "npx tsc --noEmit --watch -p apps/expo-app/tsconfig.json",
+      "isBackground": true,
+      "problemMatcher": ["$tsc-watch"],
+      "presentation": {
+        "group": "typecheck-watch",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Typecheck: All (Watch)",
+      "dependsOn": [
+        "Typecheck: Shared (Watch)",
+        "Typecheck: Server (Watch)",
+        "Typecheck: Expo App (Watch)"
+      ],
+      "runOptions": { "runOn": "folderOpen" },
+      "dependsOrder": "parallel",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
