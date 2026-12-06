@@ -48,7 +48,7 @@ export const question$ = observable<QuestionStore>({
     if (currentQuestionActorRef !== nextQuestionActorRef) {
       question$._questionSubscription.unsubscribe();
 
-      const subscription = nextQuestionActorRef?.subscribe((state) => {
+      const subscription = nextQuestionActorRef?.subscribe((state: SnapshotFrom<QuestionActorRef>) => {
         question$.state.set(state);
       });
 

@@ -18,15 +18,15 @@ export function getQuizDisplayState(context: QuizMachineContext, userId?: string
   };
 }
 
-export function getQuizSummary(context: QuizMachineContext, userId?: string) {
-  const display = getQuizDisplayState(context, userId);
-  const questions = context.completedQuestions.filter((question) => userId === undefined || question.owner === userId);
-  return {
-    points: userId === undefined ? Object.values(context.score).reduce((sum, score) => sum + score.points, 0) : display.points,
-    correct: questions.filter((question) => question.state === 'correct').length,
-    incorrect: questions.filter((question) => question.state === 'incorrect').length,
-    skipped: questions.filter((question) => question.state === 'skipped').length,
-    completed: context.completedQuestions.length,
-    total: display.total,
-  };
-}
+// export function getQuizSummary(context: QuizMachineContext, userId?: string) {
+//   const display = getQuizDisplayState(context, userId);
+//   const questions = context.completedQuestions.filter((question) => userId === undefined || question.owner === userId);
+//   return {
+//     points: userId === undefined ? Object.values(context.score).reduce((sum, score) => sum + score.points, 0) : display.points,
+//     correct: questions.filter((question) => question.state === 'correct').length,
+//     incorrect: questions.filter((question) => question.state === 'incorrect').length,
+//     skipped: questions.filter((question) => question.state === 'skipped').length,
+//     completed: context.completedQuestions.length,
+//     total: display.total,
+//   };
+// }

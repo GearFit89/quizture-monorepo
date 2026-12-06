@@ -5,7 +5,7 @@ import { useSelector } from '@xstate/react';
 import Icon from '@/components/icon';
 import { useQuestionActor, useQuizContent, useStyleTarget } from '@/hooks';
 
-export function SubmitButton() {
+export function SubmitButton({ input }: { input: string }) {
   const content = useQuizContent();
   const { styles } = useStyleTarget('quiz');
 
@@ -19,6 +19,7 @@ export function SubmitButton() {
   const handleSubmit = () => {
     questionActor.send({
       type: 'USER_INPUT',
+      payload: input,
     });
   };
   return (
