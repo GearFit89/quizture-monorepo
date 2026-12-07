@@ -2,6 +2,8 @@ import { setup, createMachine, AnyStateMachine } from "xstate";
 import type { Question, DifficultyLevel } from "@/types";
 import { normalQuizMachine } from "./quizzes";
 import type { QuizInput } from "./quizzes/normal.machine";
+
+
 export const rootMachine = setup({
   types: {
     context: {} as { username: string },

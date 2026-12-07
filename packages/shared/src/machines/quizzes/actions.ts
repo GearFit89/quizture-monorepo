@@ -1,4 +1,3 @@
-
 import type {
   QuizQuestion,
   Question,
@@ -9,7 +8,10 @@ import type {
 } from "../../types";
 import type { QuizMachineContext } from "./normal.machine";
 
-
+interface Threshold {
+  correct?: number;
+  incorrect?: number;
+}
 const defaultUserScore: QuizScoreUser = {
   points: 0,
   correct: 0,
@@ -34,15 +36,17 @@ export function scoreQuestion(
   const userIncorrect =
     questionState === "incorrect" ? incorrect + 1 : incorrect;
 
-  const quizOut = scoreConfig.quizOuts.find(({ threshold }) => {
-    const matchesCorrectThreshold = threshold.correct
-      ? threshold.correct === userCorrect
-      : true;
-    const matchesIncorrectThreshold = threshold.incorrect
-      ? threshold.incorrect === userIncorrect
-      : true;
-    return matchesCorrectThreshold && matchesIncorrectThreshold;
-  });
+  const quizOut = scoreConfig.quizOuts.find(
+    ({ threshold }: { threshold: Threshold }) => {
+      const matchesCorrectThreshold = threshold.correct
+        ? threshold.correct === userCorrect
+        : true;
+      const matchesIncorrectThreshold = threshold.incorrect
+        ? threshold.incorrect === userIncorrect
+        : true;
+      return matchesCorrectThreshold && matchesIncorrectThreshold;
+    },
+  );
 
   if (quizOut) {
     pointsToAdd += quizOut.points;
