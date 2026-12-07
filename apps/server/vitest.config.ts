@@ -27,6 +27,13 @@ export default defineConfig(async () => ({
     environment: 'node',
     include: ['src/**/*.test.ts', 'src/**/*.spec.ts', 'test/**/*.{test,spec}.ts'],
     clearMocks: true,
+<<<<<<< HEAD
+    // Define test environment variables directly here:
+    env: testSecrets
+  },
+})
+=======
     env: await loadTestEnv()
   }
 }))
+>>>>>>> dbdb2c36fbd59b77bd5d5681b72dd912c266e73a

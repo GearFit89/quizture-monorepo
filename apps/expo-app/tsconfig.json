@@ -1,30 +1,28 @@
 {
-  "extends": "../../node_modules/expo/tsconfig.base",
+  "extends": "expo/tsconfig.base",
   "compilerOptions": {
     "strict": true,
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "noEmit": false,
     "moduleResolution": "bundler",
+    "rootDir": "./src",
+    "outDir": "../../build/apps/expo-app",
+    "tsBuildInfoFile": "../../build/apps/expo-app.tsbuildinfo",
     "paths": {
-      "@/*": [
-        "./src/*"
-      ],
-      "@bq/shared": [
-        "../../packages/shared/src/index.ts"
-      ],
-      "@bq/shared/*": [
-        "../../packages/shared/src/*"
-      ]
+      "@/*": ["./src/*"],
+      "@bq/shared": ["../../build/packages/shared/index.d.ts"],
+      "@bq/shared/*": ["../../build/packages/shared/*"]
     }
   },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    "**/*.d.ts",
-    "tailwind.config.ts",
-    "nativewind-env.d.ts"
-  ],
+  
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts", "src/**/*.json"],
   "exclude": [
     "node_modules",
     "dist",
-    "src/mock-styles"
-  ]
+    "src/mock-styles",
+    "vitest.config.ts"
+  ],
+  "references": [{ "path": "../../packages/shared" }]
 }

@@ -6,21 +6,33 @@ export interface ContentContextValue {
   content: Content;
 }
 
-export function useContent<T = Content>(
-  selector?: (data: Content) => T,
+export function useContent<T = Content> (
+  selector?: (data: Content) => T
 ): T {
- const [content, setContent] = useState(contentJson)
+  const [content, setContent] = useState(contentJson)
 
   return useMemo(
     () => (selector ? selector(content) : (content as T)),
-    [content, selector],
-  );
+    [content, selector]
+  )
 }
 
-export function useSetupContent() {
-  return useContent((c) => c.setup);
+export function useSetupContent () {
+  return useContent((c) => c.setup)
 }
 
-export function usePracticeContent() {
-  return useContent((c) => c.practicePage);
+export function useQuizContent () {
+  return useContent((c) => c.quiz)
+}
+
+export function usePracticeContent () {
+  return useContent((c) => c.practicePage)
+}
+
+export function useProfileMockContent () {
+  return useContent((c) => c.profileMock)
+}
+
+export function useSettingsMockContent () {
+  return useContent((c) => c.settingsMock)
 }

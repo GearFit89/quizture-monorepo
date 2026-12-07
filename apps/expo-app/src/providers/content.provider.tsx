@@ -1,5 +1,8 @@
+import { useMemo } from 'react'
+import { useContent, useLanguage } from '@/hooks'
+import { ContentContext } from '@/context'
 
-import { ContentContext } from "@/context";
+
 
 
 export function ContentProvider({ children }: { children: React.ReactNode }) {
@@ -12,5 +15,5 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
     <ContentContext.Provider value={{} as any}>
       {children}
     </ContentContext.Provider>
-  );
+  )
 }

@@ -19,13 +19,13 @@ wrapping your app root, etc.).
 | File | Purpose |
 |---|---|
 | `types.ts` | `StyleContent` / `StyleClass` schema + editor metadata types |
-| `styleKeyMeta.ts` | Maps every supported style key to an input type (`color`, `dimension`, `number`, `enum`, `boolean`, `string`) plus bounds/options |
+| `style-key-meta.ts` | Maps every supported style key to an input type (`color`, `dimension`, `number`, `enum`, `boolean`, `string`) plus bounds/options |
 | `useStylesState.ts` | State hook: holds the tree, exposes `setStyleProperty` / `removeStyleProperty` / `addElement` / `addTarget` |
-| `mockData.ts` | Sample `StyleContent` (`home`, `add_more` screens) |
-| `StyleKeySelector.tsx` | Searchable list used by the "Add Style Property" flow |
+| `mock-data.ts` | Sample `StyleContent` (`home`, `add_more` screens) |
+| `style-key-selector.tsx` | Searchable list used by the "Add Style Property" flow |
 | `inputs/*.tsx` | One control per value type (color swatches+hex, slider+px/% toggle, slider+stepper, segmented/chip enum, switch, text) |
 | `inputs/StyleValueInput.tsx` | Dispatcher: picks the right control from `StyleKeyMeta.type` |
-| `StyleEditorSheet.tsx` | The bottom sheet itself: 3-level navigation (targets → elements → properties) + add-property flow |
+| `style-editor-sheet.tsx` | The bottom sheet itself: 3-level navigation (targets → elements → properties) + add-property flow |
 | `ExampleUsage.tsx` | Minimal screen wiring a trigger button to the sheet |
 
 ## Navigation flow
@@ -44,7 +44,7 @@ The header shows a **‹ Back** button at every level except the top, and
 
 ## Extending style key coverage
 
-Add an entry to `STYLE_KEY_META` in `styleKeyMeta.ts`:
+Add an entry to `STYLE_KEY_META` in `style-key-meta.ts`:
 
 ```ts
 { key: "shadowRadius", type: "number", min: 0, max: 20, step: 1 }
