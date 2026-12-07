@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router'
-import { BottomNav } from '@/components/navigation/bottom-nav-bav'
+import { BottomNav } from '@/components/navigation/bottom-nav-bar'
 
 export default function TabsLayout () {
   return (

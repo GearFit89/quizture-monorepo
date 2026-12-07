@@ -13,7 +13,7 @@ import {
 } from '@/hooks';
 import { Text } from '@/components/ui/text';
 import { Button } from '@/components/ui/button';
-import { Blocks } from '@/components/mulit-blocks';
+import { Blocks } from '@/components/multi-blocks';
 import { MutliPlayerQuestionMachine } from '@bq/shared/types';
 import { question$, textInput$ } from '@/observables';
 import { Input } from '../ui/input';

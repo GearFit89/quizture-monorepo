@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { Platform, Pressable, StyleSheet, Text } from 'react-native'
-import { StyleEditorSheet, StyleEditorSheetRef } from './StyleEditorSheet'
+import { StyleEditorSheet, StyleEditorSheetRef } from './style-editor-sheet'
 import type { StyleContent } from '@/lib/styles/types'
 
 interface FloatingStyleEditorButtonProps {

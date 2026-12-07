@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createActor, type ActorRefFrom } from 'xstate';
-import { machine } from '../src/machines/timer.mahine';
+import { machine } from '../src/machines/timer.machine';
 
 let actor: ActorRefFrom<typeof machine>;
 beforeEach(() => { vi.useFakeTimers(); });

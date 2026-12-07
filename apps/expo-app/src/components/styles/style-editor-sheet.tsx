@@ -16,12 +16,12 @@ import {
   View,
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { StyleKeySelector } from './StyleKeySelector'
-import { StyleValueInput } from '@/components/styles/inputs/StyleValueInput'
-import { getStyleKeyMeta } from '@/lib/styles/styleKeyMeta'
+import { StyleKeySelector } from './style-key-selector'
+import { StyleValueInput } from '@/components/styles/inputs/style-value-input'
+import { getStyleKeyMeta } from '@/lib/styles/style-key-meta'
 import type { EditorLevel, StyleContent } from '@/lib/styles/types'
 import { useStyles } from '@/hooks'
-import { CopyButton } from '../cpoy-button'
+import { CopyButton } from '../copy-button'
 import { Button } from '../ui/button'
 
 export interface StyleEditorSheetRef {

@@ -13,7 +13,7 @@ vi.mock('react-native', () => ({
 }));
 vi.mock('@/components/ui/text', () => ({ Text: ({ children }: any) => <span>{children}</span> }));
 vi.mock('@/components/ui/button', () => ({ Button: ({ children, disabled }: any) => <button disabled={disabled}>{children}</button> }));
-vi.mock('@/components/mulit-blocks', () => ({ Blocks: () => <div data-input="blocks" /> }));
+vi.mock('@/components/multi-blocks', () => ({ Blocks: () => <div data-input="blocks" /> }));
 vi.mock('@/components/icon', () => ({ default: 'icon' }));
 import { QuestionSection } from '../question-section';
 import { QuizTimer } from '../quiz-timer';

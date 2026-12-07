@@ -2,7 +2,7 @@ import React from 'react'
 import { View, Pressable } from 'react-native'
 import { Text } from '@/components/ui/text'
 import Icon from './icon'
-import { UIQuiz } from '@/lib/content/UI-quizzies.content'
+import { UIQuiz } from '@/lib/content/ui-quizzes.content'
 import { cn } from '@/lib/utils' // swap for your actual classnames util if named differently
 
 interface QuizCardProps {

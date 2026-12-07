@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { STYLE_KEY_META } from '@/lib/styles/styleKeyMeta'
+import { STYLE_KEY_META } from '@/lib/styles/style-key-meta'
 import { StyleKeyMeta } from '@/lib/styles'
 
 interface StyleKeySelectorProps {

@@ -4,7 +4,7 @@ import { useRouter, usePathname } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Icon from "@/components/icon"
 import { useStyleTarget } from '@/hooks';
-import { AnyStyle } from '@/lib/styles';
+
 import { BottomTabBarProps } from 'expo-router/build/react-navigation/bottom-tabs';
 
 export function BottomNav(props: BottomTabBarProps ) {

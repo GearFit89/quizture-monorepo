@@ -1,11 +1,11 @@
 import React from 'react'
 import type { StyleKeyMeta } from '@/lib/styles/types'
-import { BooleanInput } from './BooleanInput'
-import { ColorInput } from './ColorInput'
-import { DimensionInput } from './DimensionInput'
-import { EnumInput } from './EnumInput'
-import { NumberInput } from './NumberInput'
-import { StringInput } from './StringInput'
+import { BooleanInput } from './boolean-input'
+import { ColorInput } from './color-input'
+import { DimensionInput } from './dimension-input'
+import { EnumInput } from './enum-input'
+import { NumberInput } from './number-input'
+import { StringInput } from './string-input'
 
 interface StyleValueInputProps {
   meta: StyleKeyMeta;
