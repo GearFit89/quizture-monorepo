@@ -16,7 +16,7 @@
     "server:web": "concurrently \"npm run web\" \"npm run server\"",
     "test": "npm run test:run",
     "test:run": "npm run test:run --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "tsc -b",
     "build:web": "npm run build:web --workspace=apps/expo-app",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
